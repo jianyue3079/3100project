@@ -49,9 +49,9 @@ bundle exec ruby script/coverage_report.rb
 
 The shell commands above use Bash. For PowerShell, set `$env:RAILS_ENV = "test"` before creating and migrating the test database, create the two result folders with `New-Item -ItemType Directory -Force`, and copy each result with `Copy-Item`.
 
-[CI runs for main](https://github.com/jianyue3079/3100project/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) show the commit SHA and results for each push. The combined SimpleCov report measures line and branch coverage across the Ruby files in `app/`. CI requires 80% line coverage and uploads the HTML report. An [earlier test run](https://github.com/jianyue3079/3100project/actions/runs/48359253610) measured 93.71% line coverage and 78.26% branch coverage. The latest run reports the updated measurements and runs a Docker and PostgreSQL smoke test.
+[CI runs for main](https://github.com/jianyue3079/3100project/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) show the commit SHA and results for each push. The combined SimpleCov report measures line and branch coverage across the Ruby files in `app/`. CI requires 80% line coverage and uploads the HTML report. The [application verification run](https://github.com/jianyue3079/3100project/actions/runs/48359860514) for `a057db30c3fd` passed 9 model tests and 7 acceptance scenarios. Combined coverage was **93.79% line** and **79.17% branch**. CI also builds the Docker image and checks production startup, PostgreSQL migrations and demo seeding, the public homepage, and the stylesheet.
 
-### TDD example: retrying a rejected claim
+### TDD example for rejected claim retries
 
 The rejection story allows a different claimant to submit after staff reject a claim. A regression spec retried the existing rejected claim and expected the listing to stay available. The [red CI run](https://github.com/jianyue3079/3100project/actions/runs/48359637176) reproduced the bug: submitting that record took the item out of circulation again. The fix checks that a submission is a new claim before touching the item. The existing acceptance scenario also checks that a rejection makes the item searchable again.
 
