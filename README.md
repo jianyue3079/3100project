@@ -1,6 +1,7 @@
 # Campus Lost & Found
 
-**CSCI 3100 Fall 2026 · Option B · Course demonstration**  
+**CSCI 3100 Fall 2026 · Option B · Course demonstration**
+
 Final membership: Li, Zinuo (solo). All data and demo accounts are fictional.
 
 Campus Lost & Found lets members search available found items, submit ownership evidence, and check their claim status. A facility's staff can publish or edit listings, review claims, and record pickup.
@@ -48,15 +49,17 @@ bundle exec ruby script/coverage_report.rb
 
 The shell commands above use Bash. For PowerShell, set `$env:RAILS_ENV = "test"` before creating and migrating the test database, create the two result folders with `New-Item -ItemType Directory -Force`, and copy each result with `Copy-Item`.
 
-[GitHub Actions CI runs](https://github.com/jianyue3079/3100project/actions/workflows/ci.yml) contain the model and acceptance test results. The combined SimpleCov report measures line and branch coverage across the Ruby files in `app/`. CI requires 80% line coverage and uploads the HTML report.
+[CI runs for main](https://github.com/jianyue3079/3100project/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) show the commit SHA and results for each push. The combined SimpleCov report measures line and branch coverage across the Ruby files in `app/`. CI requires 80% line coverage and uploads the HTML report. An [earlier test run](https://github.com/jianyue3079/3100project/actions/runs/48359253610) measured 93.71% line coverage and 78.26% branch coverage. The latest run reports the updated measurements and runs a Docker and PostgreSQL smoke test.
 
-The collection acceptance scenario covers the path from a submitted claim to approval and pickup. The companion model tests exercise a pickup before approval and a second pickup after collection. The same transitions run in a database transaction, including the check that the claim has its expected status.
+### TDD example: retrying a rejected claim
+
+The rejection story allows a different claimant to submit after staff reject a claim. A regression spec retried the existing rejected claim and expected the listing to stay available. The [red CI run](https://github.com/jianyue3079/3100project/actions/runs/48359637176) reproduced the bug: submitting that record took the item out of circulation again. The fix checks that a submission is a new claim before touching the item. The existing acceptance scenario also checks that a rejection makes the item searchable again.
 
 ## Cloud deployment
 
 Deployed URL: pending hosting account and database provisioning.
 
-The root `render.yaml` defines a Docker web service. Connect this repository to Render, create a Blueprint from the repository, and enter the PostgreSQL connection string as `DATABASE_URL` in Render. Render generates `SECRET_KEY_BASE`. The container migrates and seeds the database at launch and serves traffic on the platform port. The health-check endpoint is `/up`. Use a database that stays available through grading, since Render's free managed PostgreSQL databases expire after 30 days.
+The root `render.yaml` defines a Docker web service. Provision PostgreSQL, connect this repository to Render, and create a Blueprint from the repository's `main` branch. Enter the PostgreSQL connection string as `DATABASE_URL` in the Blueprint setup. For a Render database in the same region, use its Internal Database URL. Render generates `SECRET_KEY_BASE`. The container migrates and seeds the database at launch and serves traffic on the platform port. The health-check endpoint is `/up`. Use a database that stays available through grading, since Render's free managed PostgreSQL databases expire after 30 days.
 
 ## Known limitations
 

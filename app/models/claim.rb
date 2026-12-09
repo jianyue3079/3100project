@@ -10,7 +10,10 @@ class Claim < ApplicationRecord
   validate :claimant_is_member
 
   def submit!
+    raise InvalidAction, "This claim has already been submitted." unless new_record?
     raise InvalidAction, "Only members can make claims." unless claimant&.member?
+
+    self.status = :submitted
 
     self.class.transaction(requires_new: true) do
       updated = Item.available.where(id: item_id).update_all(status: :claim_pending, updated_at: Time.current)
