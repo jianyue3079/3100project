@@ -46,6 +46,15 @@ RSpec.describe Claim do
     expect { claim.review!(:collect, staff: staff) }.to raise_error(described_class::InvalidAction)
   end
 
+  it "does not reserve an item again when a previously rejected claim record is retried" do
+    claim.submit!
+    claim.review!(:reject, staff: staff)
+
+    expect { claim.submit! }.to raise_error(described_class::InvalidAction, /already been submitted/)
+    expect(item.reload).to be_available
+    expect(claim.reload).to be_rejected
+  end
+
   it "reopens a rejected listing for another member while blocking a duplicate from the same member" do
     claim.submit!
     claim.review!(:reject, staff: staff)
