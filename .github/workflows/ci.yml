@@ -15,6 +15,10 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
+      - name: Lock supported platforms
+        run: |
+          bundle lock --add-platform x64-mingw-ucrt x86_64-linux aarch64-linux
+          cat Gemfile.lock
       - name: Prepare test database
         run: ruby bin/rails db:prepare
       - name: RSpec model tests
@@ -37,3 +41,35 @@ jobs:
             coverage/index.html
             Gemfile.lock
           if-no-files-found: ignore
+  production-smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: demo
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: campus_ci
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U demo -d campus_ci"
+          --health-interval 5s
+          --health-timeout 3s
+          --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and run production container
+        run: |
+          docker build -t campus-lost-found .
+          export SECRET_KEY_BASE="$(openssl rand -hex 64)"
+          docker run -d --name campus -e SECRET_KEY_BASE --network host \
+            -e DATABASE_URL=postgres://demo:ci-only-password@127.0.0.1:5432/campus_ci campus-lost-found
+          curl --fail --silent --show-error --retry 12 --retry-all-errors --retry-delay 2 \
+            -H 'X-Forwarded-Proto: https' http://127.0.0.1:3000/up
+          curl --fail --silent --show-error -H 'X-Forwarded-Proto: https' http://127.0.0.1:3000/ > /tmp/campus.html
+          grep -q 'Navy umbrella' /tmp/campus.html
+          curl --fail --silent --show-error -H 'X-Forwarded-Proto: https' http://127.0.0.1:3000/campus.css > /dev/null
+      - name: Inspect application logs on failure
+        if: failure()
+        run: docker logs campus

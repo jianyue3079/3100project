@@ -11,6 +11,6 @@ module CampusLostFound
   class Application < Rails::Application
     config.load_defaults 8.0
     config.time_zone = "Hong Kong"
-    config.session_store :cookie_store, key: "_campus_lost_found", expire_after: 8.hours, httponly: true, same_site: :lax
+    config.session_store :cookie_store, key: "_campus_lost_found", expire_after: 28_800, httponly: true, same_site: :lax
   end
 end
