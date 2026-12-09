@@ -14,7 +14,7 @@ Campus Lost & Found lets members search available found items, submit ownership 
 
 ## Run locally
 
-Use Ruby 3.3.14, Rails 8.0.x, Bundler, and SQLite 3 (via the sqlite3 gem). Production uses PostgreSQL. Rails runs on Puma.
+Use Ruby 3.3.14, Rails 8.0.5.2, Bundler 2.5.22, and SQLite 3 (via the sqlite3 gem). Production uses PostgreSQL. Rails runs on Puma.
 
 ```sh
 bundle config set --local without production
@@ -37,7 +37,7 @@ All three accounts use the fictional demo password `CampusDemo2026!`.
 ## Automated tests and CI
 
 ```sh
-RAILS_ENV=test bundle exec ruby bin/rails db:prepare
+RAILS_ENV=test bundle exec ruby bin/rails db:create db:migrate
 bundle exec rspec
 mkdir -p coverage-results/rspec coverage-results/cucumber
 cp coverage/.resultset.json coverage-results/rspec/
@@ -46,7 +46,7 @@ cp coverage/.resultset.json coverage-results/cucumber/
 bundle exec ruby script/coverage_report.rb
 ```
 
-The shell commands above use Bash. For PowerShell, set `$env:RAILS_ENV = "test"` before running `db:prepare`, create the two result folders with `New-Item -ItemType Directory -Force`, and copy each result with `Copy-Item`.
+The shell commands above use Bash. For PowerShell, set `$env:RAILS_ENV = "test"` before creating and migrating the test database, create the two result folders with `New-Item -ItemType Directory -Force`, and copy each result with `Copy-Item`.
 
 [GitHub Actions CI runs](https://github.com/jianyue3079/3100project/actions/workflows/ci.yml) contain the model and acceptance test results. The combined SimpleCov report measures line and branch coverage across the Ruby files in `app/`. CI requires 80% line coverage and uploads the HTML report.
 

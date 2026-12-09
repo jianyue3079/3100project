@@ -15,12 +15,8 @@ jobs:
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
-      - name: Lock supported platforms
-        run: |
-          bundle lock --add-platform x64-mingw-ucrt x86_64-linux aarch64-linux
-          cat Gemfile.lock
       - name: Prepare test database
-        run: ruby bin/rails db:prepare
+        run: ruby bin/rails db:create db:migrate
       - name: RSpec model tests
         run: |
           bundle exec rspec
@@ -39,7 +35,6 @@ jobs:
           name: test-evidence
           path: |
             coverage/index.html
-            Gemfile.lock
           if-no-files-found: ignore
   production-smoke:
     runs-on: ubuntu-latest
