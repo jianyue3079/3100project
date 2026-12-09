@@ -1,0 +1,16 @@
+<% content_for :title, "My claims" %>
+<h1>My claims</h1>
+<% if @claims.empty? %>
+  <p class="panel">You have no claims yet. <%= link_to "Browse available items", root_path %>.</p>
+<% else %>
+  <ul class="cards">
+    <% @claims.each do |claim| %>
+      <li class="panel card">
+        <span class="tag"><%= claim.status.humanize %></span>
+        <h2><%= claim.item.name %></h2>
+        <p><%= claim.item.facility.name %></p>
+        <p class="muted">Submitted <%= claim.created_at.to_date.to_fs(:long) %></p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

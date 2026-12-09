@@ -1,0 +1,6 @@
+<% content_for :title, "Edit item" %>
+<p><%= link_to "← Item details", staff_item_path(@item) %></p>
+<section class="panel narrow">
+  <h1>Edit item</h1>
+  <%= render "form", item: @item %>
+</section>

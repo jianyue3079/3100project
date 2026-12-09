@@ -1,0 +1,6 @@
+<% content_for :title, "Add found item" %>
+<p><%= link_to "← Facility desk", staff_items_path %></p>
+<section class="panel narrow">
+  <h1>Add found item</h1>
+  <%= render "form", item: @item %>
+</section>

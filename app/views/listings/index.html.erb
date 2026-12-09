@@ -1,0 +1,28 @@
+<section class="hero">
+  <h1>Find what you left behind.</h1>
+  <p>Search available items at participating campus facilities.</p>
+</section>
+<%= form_with url: root_path, method: :get, class: "panel filters", role: "search" do |form| %>
+  <div><%= form.label :q, "Item name" %><%= form.search_field :q, value: @filters[:q], placeholder: "e.g. umbrella" %></div>
+  <div><%= form.label :facility_id, "Facility" %><%= form.select :facility_id, options_from_collection_for_select(@facilities, :id, :name, @filters[:facility_id]), include_blank: "All facilities" %></div>
+  <div><%= form.label :category, "Category" %><%= form.select :category, options_for_select(Item::CATEGORIES, @filters[:category]), include_blank: "All categories" %></div>
+  <%= form.submit "Search" %>
+<% end %>
+<div class="section-title">
+  <h2>Available items</h2>
+  <%= link_to "Clear filters", root_path if @filters.values.any?(&:present?) %>
+</div>
+<% if @items.empty? %>
+  <p class="panel">No results. Try a different item name or filter.</p>
+<% else %>
+  <ul class="cards">
+    <% @items.each do |item| %>
+      <li class="panel card">
+        <span class="tag"><%= item.category %></span>
+        <h3><%= link_to item.name, listing_path(item) %></h3>
+        <p><%= item.facility.name %></p>
+        <p class="muted">Found <%= item.found_date.to_fs(:long) %></p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

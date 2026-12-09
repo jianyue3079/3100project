@@ -1,0 +1,9 @@
+/.bundle/
+/.env
+/config/master.key
+/log/*
+/storage/*
+/tmp/*
+/coverage/
+/vendor/bundle/
+/coverage-results/

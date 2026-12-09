@@ -1,0 +1,8 @@
+<%= render "shared/errors", record: item %>
+<%= form_with model: [:staff, item], class: "stack" do |form| %>
+  <div><%= form.label :name, "Public item name" %><%= form.text_field :name, required: true, maxlength: 100 %></div>
+  <div><%= form.label :category %><%= form.select :category, Item::CATEGORIES, { prompt: "Choose a category" }, required: true %></div>
+  <div><%= form.label :found_date %><%= form.date_field :found_date, required: true, max: Date.current %></div>
+  <div><%= form.label :description, "Private staff description" %><%= form.text_area :description, required: true, rows: 4, maxlength: 1000 %></div>
+  <%= form.submit "Save item" %>
+<% end %>

@@ -1,0 +1,19 @@
+<% content_for :title, @item.name %>
+<p><%= link_to "← Available items", root_path %></p>
+<section class="panel narrow">
+  <span class="tag"><%= @item.category %></span>
+  <h1><%= @item.name %></h1>
+  <p><%= @item.facility.name %> · Found <%= @item.found_date.to_fs(:long) %></p>
+  <% if current_user&.member? %>
+    <h2>Claim this item</h2>
+    <p>Use fictional information. Your evidence and contact details are visible only to this facility's staff.</p>
+    <%= render "shared/errors", record: @claim %>
+    <%= form_with model: @claim, url: listing_claims_path(@item), class: "stack" do |form| %>
+      <div><%= form.label :evidence_description, "Ownership evidence" %><%= form.text_area :evidence_description, rows: 4, required: true, maxlength: 1000 %></div>
+      <div><%= form.label :contact_details, "Contact details" %><%= form.text_field :contact_details, required: true, maxlength: 254, placeholder: "e.g. member@example.test" %></div>
+      <%= form.submit "Submit claim" %>
+    <% end %>
+  <% elsif !current_user %>
+    <%= link_to "Sign in to claim", login_path, class: "button" %>
+  <% end %>
+</section>

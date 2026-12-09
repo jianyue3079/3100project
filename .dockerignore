@@ -1,0 +1,11 @@
+.git
+.github
+.bundle
+.env
+config/master.key
+coverage
+coverage-results
+log
+storage
+tmp
+vendor/bundle

@@ -1,0 +1,19 @@
+<% content_for :title, @item.name %>
+<p><%= link_to "← Facility desk", staff_items_path %></p>
+<section class="panel narrow">
+  <span class="tag"><%= @item.status.humanize %></span>
+  <h1><%= @item.name %></h1>
+  <p><%= @item.category %> · Found <%= @item.found_date.to_fs(:long) %></p>
+  <p class="detail"><%= @item.description %></p>
+  <%= link_to "Edit item", edit_staff_item_path(@item), class: "button" %>
+  <h2>Claims</h2>
+  <% if @claims.empty? %>
+    <p>No claims yet.</p>
+  <% else %>
+    <ul class="record-list">
+      <% @claims.each do |claim| %>
+        <li><%= link_to "Claim ##{claim.id}", staff_claim_path(claim) %> <span class="tag"><%= claim.status.humanize %></span></li>
+      <% end %>
+    </ul>
+  <% end %>
+</section>

@@ -1,0 +1,39 @@
+name: CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      RAILS_ENV: test
+      BUNDLE_WITHOUT: production
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+      - name: Prepare test database
+        run: ruby bin/rails db:prepare
+      - name: RSpec model tests
+        run: |
+          bundle exec rspec
+          mkdir -p coverage-results/rspec
+          cp coverage/.resultset.json coverage-results/rspec/
+      - name: Cucumber acceptance tests
+        run: |
+          bundle exec cucumber
+          mkdir -p coverage-results/cucumber
+          cp coverage/.resultset.json coverage-results/cucumber/
+      - name: Combined coverage
+        run: bundle exec ruby script/coverage_report.rb
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: test-evidence
+          path: |
+            coverage/index.html
+            Gemfile.lock
+          if-no-files-found: ignore

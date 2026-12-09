@@ -1,0 +1,18 @@
+<% content_for :title, "Facility desk" %>
+<div class="section-title">
+  <h1><%= current_user.facility.name %> desk</h1>
+  <%= link_to "Add found item", new_staff_item_path, class: "button" %>
+</div>
+<% if @items.empty? %>
+  <p class="panel">This facility has no items yet.</p>
+<% else %>
+  <ul class="cards">
+    <% @items.each do |item| %>
+      <li class="panel card">
+        <span class="tag"><%= item.status.humanize %></span>
+        <h2><%= link_to item.name, staff_item_path(item) %></h2>
+        <p><%= item.category %> · <%= item.found_date.to_fs(:long) %></p>
+      </li>
+    <% end %>
+  </ul>
+<% end %>

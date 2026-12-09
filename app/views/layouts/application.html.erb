@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title><%= content_for?(:title) ? "#{yield(:title)} · Campus Lost & Found" : "Campus Lost & Found" %></title>
+  <%= csrf_meta_tags %>
+  <link rel="stylesheet" href="/campus.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <%= link_to "Campus Lost & Found", root_path, class: "brand" %>
+      <nav aria-label="Main navigation">
+        <% if current_user&.member? %>
+          <%= link_to "My claims", claims_path %>
+        <% elsif current_user&.staff? %>
+          <%= link_to "Facility desk", staff_items_path %>
+        <% end %>
+        <% if current_user %>
+          <%= button_to "Sign out", logout_path, method: :delete, class: "quiet" %>
+        <% else %>
+          <%= link_to "Sign in", login_path, class: "quiet" %>
+        <% end %>
+      </nav>
+    </div>
+  </header>
+  <main id="content" class="wrap">
+    <% flash.each do |type, text| %>
+      <p class="message <%= type %>" role="<%= type == "alert" ? "alert" : "status" %>"><%= text %></p>
+    <% end %>
+    <%= yield %>
+  </main>
+  <footer class="wrap footer">CSCI 3100 course demonstration · Synthetic data · Unofficial</footer>
+</body>
+</html>

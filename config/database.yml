@@ -1,0 +1,17 @@
+local: &local
+  adapter: sqlite3
+  pool: 5
+  timeout: 5000
+
+development:
+  <<: *local
+  database: storage/development.sqlite3
+
+test:
+  <<: *local
+  database: storage/test.sqlite3
+
+production:
+  adapter: postgresql
+  url: <%= ENV["DATABASE_URL"] %>
+  pool: 5

@@ -1,0 +1,21 @@
+<% content_for :title, "Claim review" %>
+<p><%= link_to "← Item details", staff_item_path(@claim.item) %></p>
+<section class="panel narrow">
+  <span class="tag"><%= @claim.status.humanize %></span>
+  <h1>Claim #<%= @claim.id %></h1>
+  <p><%= @claim.item.name %> · <%= @claim.item.facility.name %></p>
+  <dl>
+    <dt>Ownership evidence</dt>
+    <dd class="detail"><%= @claim.evidence_description %></dd>
+    <dt>Contact details</dt>
+    <dd class="detail"><%= @claim.contact_details %></dd>
+  </dl>
+  <div class="actions">
+    <% if @claim.submitted? %>
+      <%= button_to "Approve claim", approve_staff_claim_path(@claim), method: :post %>
+      <%= button_to "Reject claim", reject_staff_claim_path(@claim), method: :post, class: "quiet" %>
+    <% elsif @claim.approved? %>
+      <%= button_to "Confirm collection", collect_staff_claim_path(@claim), method: :post %>
+    <% end %>
+  </div>
+</section>
