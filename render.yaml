@@ -3,9 +3,19 @@ services:
     name: campus-lost-found-3100
     runtime: docker
     plan: free
+    region: oregon
     healthCheckPath: /up
     envVars:
       - key: SECRET_KEY_BASE
         generateValue: true
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: campus-lost-found-3100-db
+          property: connectionString
+
+databases:
+  - name: campus-lost-found-3100-db
+    plan: free
+    region: oregon
+    postgresMajorVersion: "17"
+    ipAllowList: []
