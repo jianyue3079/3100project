@@ -57,9 +57,9 @@ The rejection story allows a different claimant to submit after staff reject a c
 
 ## Cloud deployment
 
-Deployed URL: pending hosting account and database provisioning.
+Deployed URL is pending the first Render deployment.
 
-The root `render.yaml` defines a Docker web service. Provision PostgreSQL, connect this repository to Render, and create a Blueprint from the repository's `main` branch. Enter the PostgreSQL connection string as `DATABASE_URL` in the Blueprint setup. For a Render database in the same region, use its Internal Database URL. Render generates `SECRET_KEY_BASE`. The container migrates and seeds the database at launch and serves traffic on the platform port. The health-check endpoint is `/up`. Use a database that stays available through grading, since Render's free managed PostgreSQL databases expire after 30 days.
+The root `render.yaml` defines a free Docker web service and a free PostgreSQL 17 database in the same Render region. [Create a Blueprint from this repository](https://dashboard.render.com/blueprint/new?repo=https%3A%2F%2Fgithub.com%2Fjianyue3079%2F3100project) and select `main`. Render supplies the internal `DATABASE_URL` and generates `SECRET_KEY_BASE`. The container migrates and seeds the database at launch and serves traffic on the platform port. The health-check endpoint is `/up`. The free PostgreSQL database expires 30 days after creation.
 
 ## Known limitations
 
